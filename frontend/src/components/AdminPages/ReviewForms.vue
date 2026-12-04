@@ -42,6 +42,7 @@
     
     //Variable containing the forms retrieved from the backend
     const petitions = ref<(Petition & { expanded: boolean })[]>([]);
+    const allPetitions = ref<(Petition & { expanded: boolean })[]>([]);
     
     //Storing the different possible departments
     const departments = ref<Array<{value:string, label:string}>>([{value: "0", label: "Todas"}]);
@@ -82,8 +83,8 @@
 
         const response = await petitionMaker.makePetition('/api/review/filter', 'POST', data);
         if(!response.error) {
-            petitions.value = []
-            petitions.value = response.data.map((p: Petition) => ({
+            allPetitions.value = []
+            allPetitions.value = response.data.map((p: Petition) => ({
                 ...p,
                 expanded: false,
             }));
@@ -91,6 +92,8 @@
             lastDept = data.department;
             lastType = data.type;
             lastRes = data.showResolved;
+
+            filterPetitions("");
         }
         else {
             showAlert("error", "Ha ocurrido un error al aplicar los filtros");
@@ -136,6 +139,22 @@
         }
     }
 
+    //Filter out departments
+    const filterPetitions = (filter: string) => {
+        const query = filter.trim().toLowerCase();
+
+        const filtered = allPetitions.value.filter((pet) => {
+            const subject = (pet?.subject ?? "").toLowerCase();
+            // empty query → keep everything
+            return query === "" || subject.includes(query);
+        });
+
+        petitions.value = filtered.map((pet) => ({
+            ...pet,
+            expanded: false,
+        }));
+    }
+    
     //Get all the possible departments
     const getDepartments = async () => {
         const response = await petitionMaker.makePetition("/api/general/currentDepartments", "GET");
@@ -204,6 +223,11 @@
             @close="displayAlert = false" 
         />
 
+        <!-- Form correctly submitted mobile -->
+        <div class="FormOK_portrait">
+            
+        </div>
+        
         <!-- Outer div to display filters as horizontal on desktop -->
         <div class="FormWrapper">
             <!-- Filters Section -->
@@ -237,6 +261,8 @@
                         customClass="Home_OnlyPendingCheckbox"
                         />
                     </div>
+
+                    <input type="search" class="InputField" placeholder="Search…" />
                     <div class="Home_Submit">
                         <BaseButton type="submit" variant="primary"> Aplicar filtros </BaseButton>
                     </div>
@@ -283,7 +309,7 @@
         </div>
 
         <div class="BottomSearch" v-if="isOnMobile">
-            <BaseSearchComponent></BaseSearchComponent>
+            <BaseSearchComponent :inputChanged="filterPetitions"></BaseSearchComponent>
         </div>
     </BasePage>
 </template>

@@ -1,12 +1,19 @@
 <script setup lang="ts">
+    const props = defineProps<{
+        inputChanged: (data: string) => void,
+    }>();
 
+    function changed(e) {
+        if (e == null) { return; }
+        props.inputChanged(e.target?.value);
+    }
 </script>
 
 <template>
     <div class="Wrapper">
         <div class="Search CristalDiv">
             <div class="SearchIcon"/>
-            <input type="search" class="InputField" placeholder="Search…" />
+            <input type="search" class="InputField" placeholder="Search…" @input="changed"/>
         </div>
         <div class="Filters CristalDiv">
             <div class="FilterIcon"/>
