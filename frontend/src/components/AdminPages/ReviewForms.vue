@@ -43,6 +43,7 @@
     //Variable containing the forms retrieved from the backend
     const petitions = ref<(Petition & { expanded: boolean })[]>([]);
     const allPetitions = ref<(Petition & { expanded: boolean })[]>([]);
+    const horizontalFilterText = ref<string>("");
     
     //Storing the different possible departments
     const departments = ref<Array<{value:string, label:string}>>([{value: "0", label: "Todas"}]);
@@ -93,7 +94,7 @@
             lastType = data.type;
             lastRes = data.showResolved;
 
-            filterPetitions("");
+            filterPetitions(horizontalFilterText.value);
         }
         else {
             showAlert("error", "Ha ocurrido un error al aplicar los filtros");
@@ -153,6 +154,11 @@
             ...pet,
             expanded: false,
         }));
+    }
+
+    const horizontalFilteringInputChanged = (e) => {
+        if (e == null) { return; }
+        horizontalFilterText.value = e.target?.value;
     }
     
     //Get all the possible departments
@@ -256,13 +262,14 @@
                     <div class="Home_OnlyPending">
                         <label for="status">Mostrar también las incidencias resueltas</label>
                         <BaseCheckbox
-                        v-model="showResolved"
-                        name="onlyPending"
-                        customClass="Home_OnlyPendingCheckbox"
+                            v-model="showResolved"
+                            name="onlyPending"
+                            customClass="Home_OnlyPendingCheckbox"
                         />
                     </div>
 
-                    <input type="search" class="InputField" placeholder="Search…" />
+                    <input type="search" class="InputField" placeholder="Filtrar asuntos…" @input="horizontalFilteringInputChanged"/>
+                    
                     <div class="Home_Submit">
                         <BaseButton type="submit" variant="primary"> Aplicar filtros </BaseButton>
                     </div>
@@ -555,5 +562,16 @@
         margin: 0px;
         font-style: italic;
         font-size: 12px;
+    }
+
+    .InputField {
+        margin-bottom: 10px;
+        border: 1px solid #ccc;
+        background-color: white;
+        border-radius: 8px;
+        width: 100%;
+        padding-top: 5px;
+        padding-bottom: 5px;
+        color: black;
     }
 </style>

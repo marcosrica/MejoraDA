@@ -13,7 +13,7 @@
     <div class="Wrapper">
         <div class="Search CristalDiv">
             <div class="SearchIcon"/>
-            <input type="search" class="InputField" placeholder="Search…" @input="changed"/>
+            <input type="search" class="InputField" placeholder="Filtrar asuntos…" @input="changed"/>
         </div>
         <div class="Filters CristalDiv">
             <div class="FilterIcon"/>
