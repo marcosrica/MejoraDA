@@ -341,7 +341,7 @@
         align-items: center;
         justify-content: flex-start;
 
-        height: 310px;
+        height: 340px;
         min-width: 400px;
         width: auto;
         
