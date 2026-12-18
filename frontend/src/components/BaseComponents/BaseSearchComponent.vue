@@ -1,8 +1,15 @@
 <script setup lang="ts">
     const props = defineProps<{
         inputChanged: (data: string) => void,
+        showMobileSettings: (newStatus: boolean) => void;
     }>();
 
+    let mobileSettings: boolean = false;
+    function changedShowHide() {
+        mobileSettings = !mobileSettings;
+        props.showMobileSettings(mobileSettings);
+    }
+    
     function changed(e) {
         if (e == null) { return; }
         props.inputChanged(e.target?.value);
@@ -15,7 +22,7 @@
             <div class="SearchIcon"/>
             <input type="search" class="InputField" placeholder="Filtrar asuntos…" @input="changed"/>
         </div>
-        <div class="Filters CristalDiv">
+        <div class="Filters CristalDiv" v-on:click="changedShowHide">
             <div class="FilterIcon"/>
         </div>
     </div>
@@ -42,6 +49,7 @@
 
         /*background: #0669dbab;*/
         background: var(--primary-glass);
+        z-index: 200;
 
         border-radius: 50px;
         

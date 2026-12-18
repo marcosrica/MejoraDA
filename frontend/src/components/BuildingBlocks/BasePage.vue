@@ -137,6 +137,8 @@
         bottom: 0px;
         
         background-color: rgba(0, 0, 0, 0.663);
+        backdrop-filter: blur(5px);
+        animation: 0.5s ease-in;
         
         z-index: 10;
     }

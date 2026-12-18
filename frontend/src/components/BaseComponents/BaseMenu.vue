@@ -30,15 +30,15 @@ const props = defineProps<{
     border-color="grey"
     top 
     bottom>
-      <div class="MenuHeader">
-        <h3 class="MenuHeaderText">Menú</h3>
-      </div>
-      <div class="MenuOptions">
-        <div class="MenuOption" v-on:click="redirect('/')">Página principal</div>
-        <div class="MenuOption" v-if="privileged" v-on:click="redirect('/admin/review')">Revisión de formularios</div>
-        <div class="MenuOption" v-if="privileged" v-on:click="redirect('/admin/departments')">Administración de subdelegaciones</div>
-        <div class="MenuOption logoutText" v-on:click="redirect('/admin/logout')">Cerrar sesión</div>
-      </div>
+        <div class="MenuHeader">
+            <h3 class="MenuHeaderText">Menú</h3>
+        </div>
+        <div class="MenuOptions">
+            <div class="MenuOption" v-on:click="redirect('/')">Página principal</div>
+            <div class="MenuOption" v-if="privileged" v-on:click="redirect('/admin/review')">Revisión de formularios</div>
+            <div class="MenuOption" v-if="privileged" v-on:click="redirect('/admin/departments')">Administración de subdelegaciones</div>
+            <div class="MenuOption logoutText" v-on:click="redirect('/admin/logout')">Cerrar sesión</div>
+        </div>
     </BaseCard>
   </transition>
 </template>
@@ -135,6 +135,7 @@ const props = defineProps<{
   height: 100dvh;
   background-color: rgba(0, 0, 0, 0.5);
   z-index: 900;
+  backdrop-filter: blur(5px);
 }
 
 .logoutText {

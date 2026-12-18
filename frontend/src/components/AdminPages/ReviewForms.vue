@@ -15,6 +15,7 @@
     import type PetitionID from '../../interfaces/PetitionID';
     import type TypeInfo from './../../interfaces/TypesInfo';
     import BaseSearchComponent from '../BaseComponents/BaseSearchComponent.vue';
+    import BaseFilters from '../BaseComponents/BaseFilters.vue';
     // #endregion imports
 
     // #region variables
@@ -24,6 +25,8 @@
     //Auth controller
     const showContent = ref(false);
     const isAdmin = ref(false);
+
+    const showMobileFilters = ref(false);
     
     //Variables for the alert
     const displayAlert = ref(false);
@@ -316,7 +319,9 @@
         </div>
 
         <div class="BottomSearch" v-if="isOnMobile">
-            <BaseSearchComponent :inputChanged="filterPetitions"></BaseSearchComponent>
+            <BaseSearchComponent style="z-index: 999999999;" :inputChanged="filterPetitions" :showMobileSettings="(data: boolean) => { showMobileFilters = data; }"></BaseSearchComponent>
+
+            <BaseFilters :show="showMobileFilters" @hide="() => { showMobileFilters = false; }"/>
         </div>
     </BasePage>
 </template>
