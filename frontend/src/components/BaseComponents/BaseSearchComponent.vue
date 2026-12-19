@@ -10,7 +10,7 @@
         props.showMobileSettings(mobileSettings);
     }
     
-    function changed(e) {
+    function changed(e: any) {
         if (e == null) { return; }
         props.inputChanged(e.target?.value);
     }

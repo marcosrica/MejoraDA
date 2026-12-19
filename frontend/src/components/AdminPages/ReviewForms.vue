@@ -159,7 +159,7 @@
         }));
     }
 
-    const horizontalFilteringInputChanged = (e) => {
+    const horizontalFilteringInputChanged = (e: any) => {
         if (e == null) { return; }
         horizontalFilterText.value = e.target?.value;
     }
