@@ -321,7 +321,13 @@
         <div class="BottomSearch" v-if="isOnMobile">
             <BaseSearchComponent style="z-index: 999999999;" :inputChanged="filterPetitions" :showMobileSettings="(data: boolean) => { showMobileFilters = data; }"></BaseSearchComponent>
 
-            <BaseFilters :show="showMobileFilters" @hide="() => { showMobileFilters = false; }"/>
+            <BaseFilters
+                :show="showMobileFilters" 
+                @hide="() => { showMobileFilters = false; }" 
+                :departments="departments" :types="types"
+                @changeDepartments="(val) => { department = val; handleSubmit(); }"
+                @changeResolved="(val) => { showResolved = val; handleSubmit(); }"
+                @changeType="(val) => { type = val; handleSubmit(); }"/>
         </div>
     </BasePage>
 </template>
