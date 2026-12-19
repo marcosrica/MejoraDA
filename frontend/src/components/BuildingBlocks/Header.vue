@@ -22,7 +22,7 @@ const redirect = (url: string) => {
 }
 
 const goHome = () => {
-    redirect("/");
+    redirect(new ServerRoutes().base_url);
 }
 
 const handleResize = () => {
